@@ -1,0 +1,10 @@
+com\biblioteca\MicroservicioApplication.class
+com\biblioteca\model\Libro.class
+com\biblioteca\exception\ErrorMessage.class
+com\biblioteca\exception\BusinessRuleException.class
+com\biblioteca\repository\LibroRepository.class
+com\biblioteca\exception\GlobalExceptionHandler.class
+com\biblioteca\service\LibroService.class
+com\biblioteca\model\Libro$LibroBuilder.class
+com\biblioteca\exception\ResourceNotFoundException.class
+com\biblioteca\controller\LibroController.class
