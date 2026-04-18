@@ -1,23 +1,15 @@
-# ETAPA 1: Compilación
-FROM maven:3.9.6-eclipse-temurin-21 AS build
+FROM eclipse-temurin:21-jdk-alpine
+
 WORKDIR /app
 
-COPY pom.xml .
-RUN mvn dependency:go-offline
+# Copiamos el JAR (asegúrate de haber corrido mvn clean install antes)
+COPY target/*.jar app.jar
 
-COPY src ./src
-RUN mvn clean package -DskipTests
+# Copiamos la Wallet (Debe estar en la raíz de tu proyecto backend para que Docker la vea)
+COPY wallets /app/wallets
 
-# ETAPA 2: Ejecución
-FROM eclipse-temurin:21-jre
-WORKDIR /app
-
-RUN mkdir -p /app/wallet
-
-COPY --from=build /app/target/*.jar app.jar
-
+# Cambiamos al puerto que definiste en tu application.properties
 EXPOSE 8081
 
-ENV TNS_ADMIN=/app/wallet
-
-ENTRYPOINT ["java", "-jar", "app.jar"]
+# Ejecutamos con el perfil de docker
+ENTRYPOINT ["java", "-Dspring.profiles.active=docker", "-jar", "app.jar"]
